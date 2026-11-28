@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 
 import { SiApacheairflow, SiApachespark, SiGooglecloud } from "react-icons/si";
 import { FaDatabase } from "react-icons/fa";
+import WhereAmIEltImage from "../assets/images/WhereAmIELT.png";
 
 const LOCATION_API =
   "https://whereami-location-api-322614546812.us-central1.run.app/";
@@ -65,7 +66,7 @@ export default function WhereAmI() {
             <p>Where am I located?</p>
             <p>
               This project visualizes my location and provides relevant
-              information based on my geographical position.
+              information based on my real-time streamed geographic position.
             </p>
           </div>
 
@@ -131,8 +132,14 @@ export default function WhereAmI() {
           </div>
 
           <br />
+          <br />
 
           {/* First Looker Studio report */}
+          <div className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto space-y-4">
+            <p>
+              Summary of my displacements and petrol costs over time.
+            </p>
+          </div>
           <div
             className="w-full mt-8"
             style={{ position: "relative", paddingBottom: "58.25%", height: 0 }}
@@ -152,6 +159,16 @@ export default function WhereAmI() {
                 border: 0,
               }}
             />
+          </div>
+
+          <br />
+          <br />
+
+          {/* First Looker Studio report */}
+          <div className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto space-y-4">
+            <p>
+              Heatmap of my most visited locations and the time spent in each of them.
+            </p>
           </div>
 
           {/* Second Looker Studio report */}
@@ -191,7 +208,7 @@ export default function WhereAmI() {
             </p>
 
             <a
-              href="https://github.com/fjaviermelero/NowNews"
+              href="https://github.com/fjaviermelero/WhereAmI"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-6 py-3 bg-blue-500 text-white font-semibold rounded-xl shadow-md hover:bg-blue-600 transition-colors duration-300"
@@ -199,8 +216,42 @@ export default function WhereAmI() {
               View on GitHub
             </a>
           </div>
-
           <br />
+
+          <div className="bg-gray-800 p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 text-center">
+            <h3 className="text-lg font-medium mb-4 text-gray-100">
+              How does it work?
+            </h3>
+            <img
+              src={WhereAmIEltImage}
+              alt="Where Am I ELT"
+              className="mx-auto w-full max-w-4xl h-auto rounded-lg"
+            ></img>
+
+            <br />
+
+            <p className="text-gray-300 mb-4">
+              My position is streamed in real-time by a movile app and sent to a Python 
+              API (FastAPI) running on premise on a server. The API receives the data 
+              and publishes it in a Pub/Sub topic in Google Cloud.
+              <br />
+              <br />
+              Big Query (Staging) is subscribed to the Pub/Sub topic and receives the data in real time, 
+              storing it in a staging (bronze) table. 
+              This table can be queried by a Google Cloud Run Function to identify the city where I am 
+              currently located and expose the information on an API that can be consumed by the front-end of this project.
+              <br />
+              <br />
+              DBT cleans and transforms the raw data from the staging table into a structured format, saving it in a production (silver) table.
+              Finally, DBT transforms the data into a final (gold) table containing the relevant information to be visualized in Looker Studio (formerly Google Data Studio).
+              <br />
+              <br />
+              The entire ELT process is orchestrated using Apache Airflow, running on an on-premises Ubuntu server that I built myself.
+            </p>
+
+          </div>
+
+
         </section>
       </main>
 
