@@ -2,12 +2,14 @@ import ProjectCard from "./ProjectCard";
 import IndustrialPredictionImage from "../assets/images/IndustrialPrediction.png";
 import ChatCoachImage from "../assets/images/ChatCoach.jpg";
 import NowNewsImage from "../assets/images/NowNews.png";
+import WhereAmiImage from "../assets/images/WhereAmI.jpg";
 
 export default function ProjectsSection() {
   const projects = [
     { title: "Industrial Workload Predictor", image: IndustrialPredictionImage, link: "/project/IndustrialPrediction" },
     { title: "Now News", image: NowNewsImage, link: "/project/NowNews" },
-    { title: "Chat Coach", image: ChatCoachImage, link: "/project/ChatCoachLogin" }
+    { title: "Chat Coach", image: ChatCoachImage, link: "/project/ChatCoachLogin" },
+    { title: "Where am I?", image: WhereAmiImage, link: "/project/WhereAmI" }
   ];
 
   return (
@@ -16,7 +18,7 @@ export default function ProjectsSection() {
       Some of my  Projects
     </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-center">
         {projects.map((p, idx) => (
           <ProjectCard key={idx} {...p} />
         ))}

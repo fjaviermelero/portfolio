@@ -1,11 +1,17 @@
-
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import ZoomableImage from "../components/ZoomableImage";
+
 import Footer from "../components/Footer";
 
-import { SiApacheairflow, SiApachespark, SiGooglecloud } from "react-icons/si";
-import { FaDatabase } from "react-icons/fa";
+import {
+  SiApacheairflow,
+  SiGooglecloud,
+  SiDbt,
+  SiGooglebigquery,
+} from "react-icons/si";
+
+import { FaSatellite, FaStream } from "react-icons/fa";
+
 import WhereAmIEltImage from "../assets/images/WhereAmIELT.png";
 
 const LOCATION_API =
@@ -36,6 +42,7 @@ export default function WhereAmI() {
           setError(false);
         }
       } catch (err) {
+        console.error("Error fetching location:", err);
         if (active) setError(true);
       } finally {
         if (active) setLoading(false);
@@ -70,34 +77,68 @@ export default function WhereAmI() {
             </p>
           </div>
 
+          <br />
+
+          {/* Technologies */}
+          <div className="flex flex-wrap justify-center gap-6 text-4xl">
+            <div className="flex flex-col items-center">
+              <FaSatellite className="text-blue-400" />
+              <span className="text-sm mt-2 text-gray-300">GPS</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <SiGooglecloud className="text-blue-600" />
+              <span className="text-sm mt-2 text-gray-300">GCP</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <SiApacheairflow className="text-red-400" />
+              <span className="text-sm mt-2 text-gray-300">Airflow</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <SiDbt className="text-orange-400" />
+              <span className="text-sm mt-2 text-gray-300">DBT</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <SiGooglebigquery className="text-blue-300" />
+              <span className="text-sm mt-2 text-gray-300">BigQuery</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <FaStream className="text-green-400" />
+              <span className="text-sm mt-2 text-gray-300">Streaming</span>
+            </div>
+          </div>
+
           {/* Current location card */}
           <div className="max-w-2xl mx-auto mt-10">
             <div className="relative overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-3xl p-7 md:p-9 shadow-2xl">
-
               <div className="absolute -top-20 -right-20 w-56 h-56 bg-blue-500/10 rounded-full blur-3xl" />
 
               <div className="relative">
                 <div className="flex items-center justify-center gap-2 mb-6">
-                  <span className={`w-2.5 h-2.5 rounded-full ${
-                    loading
-                      ? "bg-yellow-400 animate-pulse"
-                      : error
-                      ? "bg-red-400"
-                      : "bg-green-400 animate-pulse"
-                  }`} />
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full ${
+                      loading
+                        ? "bg-yellow-400 animate-pulse"
+                        : error
+                          ? "bg-red-400"
+                          : "bg-green-400 animate-pulse"
+                    }`}
+                  />
 
                   <span className="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold">
                     {loading
                       ? "Locating..."
                       : error
-                      ? "Connection unavailable"
-                      : "Live location"}
+                        ? "Connection unavailable"
+                        : "Live location"}
                   </span>
                 </div>
 
-                <div className="text-5xl md:text-6xl mb-5">
-                  📍
-                </div>
+                <div className="text-5xl md:text-6xl mb-5">📍</div>
 
                 <p className="text-sm text-gray-400 mb-2">
                   Currently located in
@@ -107,8 +148,8 @@ export default function WhereAmI() {
                   {loading
                     ? "Detecting location..."
                     : error
-                    ? "Location unavailable"
-                    : location?.city || "Unknown location"}
+                      ? "Location unavailable"
+                      : location?.city || "Unknown location"}
                 </h2>
 
                 {location?.last_updated && !error && (
@@ -136,9 +177,7 @@ export default function WhereAmI() {
 
           {/* First Looker Studio report */}
           <div className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto space-y-4">
-            <p>
-              Summary of my displacements and petrol costs over time.
-            </p>
+            <p>Summary of my displacements and petrol costs over time.</p>
           </div>
           <div
             className="w-full mt-8"
@@ -167,7 +206,8 @@ export default function WhereAmI() {
           {/* First Looker Studio report */}
           <div className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto space-y-4">
             <p>
-              Heatmap of my most visited locations and the time spent in each of them.
+              Heatmap of my most visited locations and the time spent in each of
+              them.
             </p>
           </div>
 
@@ -231,27 +271,31 @@ export default function WhereAmI() {
             <br />
 
             <p className="text-gray-300 mb-4">
-              My position is streamed in real-time by a movile app and sent to a Python 
-              API (FastAPI) running on premise on a server. The API receives the data 
-              and publishes it in a Pub/Sub topic in Google Cloud.
+              My position is streamed in real-time by a movile app and sent to a
+              Python API (FastAPI) running on premise on a server. The API
+              receives the data and publishes it in a Pub/Sub topic in Google
+              Cloud.
               <br />
               <br />
-              Big Query (Staging) is subscribed to the Pub/Sub topic and receives the data in real time, 
-              storing it in a staging (bronze) table. 
-              This table can be queried by a Google Cloud Run Function to identify the city where I am 
-              currently located and expose the information on an API that can be consumed by the front-end of this project.
+              Big Query (Staging) is subscribed to the Pub/Sub topic and
+              receives the data in real time, storing it in a staging (bronze)
+              table. This table can be queried by a Google Cloud Run Function to
+              identify the city where I am currently located and expose the
+              information on an API that can be consumed by the front-end of
+              this project.
               <br />
               <br />
-              DBT cleans and transforms the raw data from the staging table into a structured format, saving it in a production (silver) table.
-              Finally, DBT transforms the data into a final (gold) table containing the relevant information to be visualized in Looker Studio (formerly Google Data Studio).
+              DBT cleans and transforms the raw data from the staging table into
+              a structured format, saving it in a production (silver) table.
+              Finally, DBT transforms the data into a final (gold) table
+              containing the relevant information to be visualized in Looker
+              Studio (formerly Google Data Studio).
               <br />
               <br />
-              The entire ELT process is orchestrated using Apache Airflow, running on an on-premises Ubuntu server that I built myself.
+              The entire ELT process is orchestrated using Apache Airflow,
+              running on an on-premises Ubuntu server that I built myself.
             </p>
-
           </div>
-
-
         </section>
       </main>
 

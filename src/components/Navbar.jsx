@@ -81,6 +81,14 @@ export default function Navbar() {
                   >
                     Chat Coach
                   </HashLink>
+                  <HashLink
+                    smooth
+                    to="/project/WhereAmI"
+                    className="block px-6 py-2 hover:bg-gray-700 whitespace-nowrap"
+                    onClick={handleLinkClick}
+                  >
+                    Where Am I?
+                  </HashLink>
                 </div>
               )}
             </div>
@@ -165,6 +173,16 @@ export default function Navbar() {
                 >
                   ChatCoach
                 </HashLink>
+
+                <HashLink
+                  smooth
+                  to="/project/WhereAmI"
+                  className="block px-6 py-2 hover:bg-gray-700 whitespace-nowrap"
+                  onClick={handleLinkClick}
+                >
+                  Where Am I?
+                </HashLink>
+
               </div>
             )}
           </div>
